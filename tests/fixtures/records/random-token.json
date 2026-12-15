@@ -1,0 +1,114 @@
+{
+  "kind": "hlfr-random-token",
+  "schema_version": 1,
+  "identity": {
+    "task": "gsm8k",
+    "split": "train",
+    "example_id": "gsm8k-train-2",
+    "batch_index": 0,
+    "model": "tiny/model",
+    "seed": 42,
+    "config": {
+      "cell": {
+        "name": "hlfr-gsm8k",
+        "editor": {
+          "model": "tiny/model",
+          "revision": "main",
+          "dtype": "bfloat16",
+          "family": "qwen3",
+          "system_message": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.",
+          "parser_contract": "qwen-thinking",
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          },
+          "tokenizer_kwargs": {}
+        },
+        "critic": {
+          "model": "tiny/critic",
+          "revision": "main",
+          "dtype": "bfloat16",
+          "family": "qwen3",
+          "system_message": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.",
+          "parser_contract": "qwen-thinking",
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          },
+          "tokenizer_kwargs": {}
+        },
+        "task": {
+          "name": "gsm8k",
+          "split": "train",
+          "dataset": {
+            "file": "tiny/gsm8k.jsonl"
+          },
+          "first": 2,
+          "examples": 10
+        },
+        "batch_size": 5,
+        "slots": {
+          "count": 16,
+          "alternatives": 8
+        },
+        "decoding": {
+          "draft_max_new_tokens": 6,
+          "critic_max_new_tokens": 6,
+          "editor_max_new_tokens": 6
+        },
+        "seed": 42
+      },
+      "runtime": {
+        "python": "3.10.16",
+        "torch": "2.9.0",
+        "cuda_runtime": null,
+        "transformers": "4.57.6",
+        "device": "cpu",
+        "gpu_driver": null
+      },
+      "critic_runtime": null
+    }
+  },
+  "prefix_token_ids": [
+    102,
+    179,
+    92,
+    14,
+    106,
+    71,
+    188,
+    20,
+    102,
+    121,
+    210,
+    214,
+    74,
+    202,
+    87,
+    116
+  ],
+  "outcome": {
+    "decision": null,
+    "checked_prediction": null,
+    "prediction": null,
+    "correct": false,
+    "slot_source_example_id": null,
+    "generation": {
+      "text": "��\u0011�H\u0003",
+      "token_ids": [
+        237,
+        147,
+        205,
+        186,
+        39,
+        191
+      ],
+      "input_tokens": 585,
+      "cap_hit": true
+    }
+  },
+  "batch": {
+    "size": 5,
+    "wall_sec": {
+      "random_token": 1.0
+    }
+  }
+}

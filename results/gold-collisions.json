@@ -1,0 +1,55 @@
+{
+ "schema_version": 1,
+ "experiments": [
+  {
+   "experiment": "gsm8k-qwen3-4b",
+   "examples": 500,
+   "collisions": 7
+  },
+  {
+   "experiment": "gsm8k-qwen3-8b",
+   "examples": 500,
+   "collisions": 7
+  },
+  {
+   "experiment": "gsm8k-qwen3-14b",
+   "examples": 500,
+   "collisions": 7
+  },
+  {
+   "experiment": "gsm8k-mistral-nemo",
+   "examples": 500,
+   "collisions": 7
+  },
+  {
+   "experiment": "arc-challenge-qwen3-4b",
+   "examples": 500,
+   "collisions": 132
+  },
+  {
+   "experiment": "arc-challenge-qwen3-8b",
+   "examples": 500,
+   "collisions": 132
+  },
+  {
+   "experiment": "arc-challenge-qwen3-14b",
+   "examples": 500,
+   "collisions": 132
+  },
+  {
+   "experiment": "arc-challenge-mistral-nemo",
+   "examples": 500,
+   "collisions": 132
+  },
+  {
+   "experiment": "medqa-qwen3-8b",
+   "examples": 500,
+   "collisions": 112
+  },
+  {
+   "experiment": "gsm8k-test-qwen3-8b",
+   "examples": 500,
+   "collisions": 5
+  }
+ ]
+}

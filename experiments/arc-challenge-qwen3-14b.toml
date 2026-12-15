@@ -1,0 +1,41 @@
+name = "arc-challenge-qwen3-14b"
+arms = [
+    "true",
+    "deranged",
+    "zero",
+    "random",
+]
+seeds = [42, 43, 44, 45, 46]
+donor_policy = "cyclic"
+intervention_seed = 42
+
+[backbone]
+model = "Qwen/Qwen3-14B"
+revision = "40c069824f4251a91eefaf281ebe4c544efd3e18"
+family = "qwen3"
+dtype = "bfloat16"
+system_message = "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."
+parser_contract = "qwen-thinking"
+
+[task]
+name = "arc_challenge"
+split = "train"
+max_samples = 500
+
+[task.dataset]
+repo = "allenai/ai2_arc"
+config = "ARC-Challenge"
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[geometry]
+batches = 25
+batch_size = 20
+latent_steps = 40
+interface = "full_cache"
+
+[decoding]
+max_new_tokens = 4096
+
+[decoding.sampling]
+temperature = 0.6
+top_p = 0.95

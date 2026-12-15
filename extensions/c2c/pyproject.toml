@@ -1,0 +1,40 @@
+[project]
+name = "kv-relay-audit-c2c"
+version = "0.1.0"
+description = "The C2C experiments of kv-relay-audit, run on C2C's published projectors"
+license = "Apache-2.0"
+requires-python = ">=3.10,<3.11"
+dependencies = ["kv-relay-audit[run]"]
+
+[project.scripts]
+kv-relay-audit-c2c = "kv_relay_audit_c2c.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+    "tomli-w>=1.2",
+    "ruff>=0.17",
+    "ty>=0.0.98",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+# C2C pins the 4.52 line, and the registry experiment ran on it.
+override-dependencies = ["transformers==4.52.4"]
+
+[tool.uv.sources]
+kv-relay-audit = { path = "../..", editable = true }
+
+[tool.pytest]
+strict = true
+testpaths = ["tests"]
+
+[tool.ty.src]
+# A table of its own keeps ty from taking the core's pyproject as the project.
+include = ["src", "tests"]
+
+[tool.ruff]
+extend = "../../pyproject.toml"

@@ -1,0 +1,49 @@
+# KVComm ranks layers by attention importance on the 100-example calibration split.
+# The communicator also passes layer 0.
+name = "kvcomm-qwen3-8b"
+arms = [
+    "true_private",
+    "constrained_deranged_private",
+    "intact_no_private",
+    "zero",
+    "direct_text_reference",
+]
+seeds = [42, 43, 44]
+donor_policy = "metadata"
+parser_contract = "qwen-thinking"
+
+[task]
+name = "receiver_necessity"
+split = "calibration"
+
+[task.dataset]
+file = "../../data/receiver-necessity-qwen3.jsonl"
+
+[geometry]
+batches = 25
+batch_size = 20
+
+[model]
+model = "Qwen/Qwen3-8B"
+revision = "b968826d9c46dd6066d109eabc6255188de91218"
+dtype = "bfloat16"
+
+[kvcomm]
+directory = "KVComm-ICLR"
+repo = "https://github.com/Zephyroam/KVComm"
+revision = "1fa086edb17d6e00d80953cb06f391bc0a85268c"
+
+[communicator]
+layer_from = 0
+layer_to = 35
+top_layers = 0.3
+layers = [3, 4, 5, 2, 6, 1, 13, 18, 17, 15]
+attn_implementation = "sdpa"
+
+[decoding]
+max_new_tokens = 4096
+
+[decoding.sampling]
+temperature = 0.6
+top_p = 0.95
+per_instance = true

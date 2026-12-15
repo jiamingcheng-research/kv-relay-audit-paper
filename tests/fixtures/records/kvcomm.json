@@ -1,0 +1,115 @@
+{
+  "kind": "kvcomm",
+  "schema_version": 1,
+  "identity": {
+    "benchmark": "receiver_necessity",
+    "method": "kvcomm",
+    "model": "Qwen/Qwen3-8B",
+    "split": "calibration",
+    "seed": 44,
+    "example_id": "receiver-necessity-07-02",
+    "config": {
+      "cell": {
+        "name": "kvcomm-qwen3-8b",
+        "task": {
+          "name": "receiver_necessity",
+          "split": "calibration",
+          "dataset": {
+            "file": "../../data/receiver-necessity-v2/examples.jsonl"
+          },
+          "max_samples": null
+        },
+        "geometry": {
+          "batches": 25,
+          "batch_size": 20
+        },
+        "arms": [
+          "true_private",
+          "constrained_deranged_private",
+          "intact_no_private",
+          "zero",
+          "direct_text_reference"
+        ],
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "donor_policy": "metadata",
+        "parser_contract": "qwen-thinking",
+        "decoding": {
+          "max_new_tokens": 4096,
+          "sampling": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "per_instance": true
+          }
+        },
+        "model": {
+          "model": "Qwen/Qwen3-8B",
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "dtype": "bfloat16"
+        },
+        "kvcomm": {
+          "directory": "KVComm-ICLR",
+          "repo": "https://github.com/Zephyroam/KVComm",
+          "revision": "1fa086edb17d6e00d80953cb06f391bc0a85268c"
+        },
+        "communicator": {
+          "layer_from": 0,
+          "layer_to": 35,
+          "top_layers": 0.3,
+          "layers": [
+            3,
+            4,
+            5,
+            2,
+            6,
+            1,
+            13,
+            18,
+            17,
+            15
+          ],
+          "attn_implementation": "sdpa"
+        }
+      },
+      "arm": "zero",
+      "runtime": {
+        "python": "3.10.12",
+        "torch": "2.9.0",
+        "cuda_runtime": null,
+        "transformers": "4.52.4",
+        "device": "cpu",
+        "gpu_driver": null
+      }
+    }
+  },
+  "receiver": {
+    "arm": "zero",
+    "cache_source": "true_private",
+    "source_example_id": "receiver-necessity-07-02",
+    "sampling_seed": 9,
+    "batch_index": 7,
+    "sender_prompt_tokens": 60,
+    "receiver_prompt_tokens": 90,
+    "communicated_lengths": [
+      60,
+      1
+    ]
+  },
+  "outcome": {
+    "raw_output": "FINAL: C",
+    "generated_token_ids": [
+      3,
+      4
+    ],
+    "parsed_label": "C",
+    "parse_passed": true,
+    "parse_reason": null,
+    "correct": false,
+    "generation_cap_hit": false,
+    "eos_reached": true
+  },
+  "test_data_accessed": false
+}

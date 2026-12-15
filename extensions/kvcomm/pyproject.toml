@@ -1,0 +1,44 @@
+[project]
+name = "kv-relay-audit-kvcomm"
+version = "0.1.0"
+description = "The KVComm experiment of kv-relay-audit, run on KVComm's communicator"
+license = "Apache-2.0"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    # Loading a checkpoint onto one device through device_map needs it.
+    "accelerate==1.14.0",
+    "kv-relay-audit[run]",
+]
+
+[project.scripts]
+kv-relay-audit-kvcomm = "kv_relay_audit_kvcomm.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+    "ruff>=0.17",
+    "tomli-w>=1.2",
+    "ty>=0.0.98",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+# KVComm requires 4.53.3: its model definitions changed in 4.54.0.
+override-dependencies = ["transformers==4.53.3"]
+
+[tool.uv.sources]
+kv-relay-audit = { path = "../..", editable = true }
+
+[tool.pytest]
+strict = true
+testpaths = ["tests"]
+
+[tool.ty.src]
+# A table of its own keeps ty from taking the core's pyproject as the project.
+include = ["src", "tests"]
+
+[tool.ruff]
+extend = "../../pyproject.toml"

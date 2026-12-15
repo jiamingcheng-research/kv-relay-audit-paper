@@ -1,0 +1,44 @@
+name = "arc-challenge-mistral-nemo"
+arms = [
+    "true",
+    "deranged",
+    "zero",
+    "random",
+]
+seeds = [42, 43, 44, 45, 46]
+donor_policy = "cyclic"
+intervention_seed = 42
+
+[backbone]
+model = "mistralai/Mistral-Nemo-Instruct-2407"
+revision = "04d8a90549d23fc6bd7f642064003592df51e9b3"
+family = "mistral"
+dtype = "bfloat16"
+system_message = "You are Mistral, created by Mistral AI. You are a helpful assistant."
+parser_contract = "final-line-last"
+
+[backbone.tokenizer_kwargs]
+fix_mistral_regex = true
+
+[task]
+name = "arc_challenge"
+split = "train"
+max_samples = 500
+
+[task.dataset]
+repo = "allenai/ai2_arc"
+config = "ARC-Challenge"
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[geometry]
+batches = 25
+batch_size = 20
+latent_steps = 40
+interface = "full_cache"
+
+[decoding]
+max_new_tokens = 4096
+
+[decoding.sampling]
+temperature = 0.6
+top_p = 0.95

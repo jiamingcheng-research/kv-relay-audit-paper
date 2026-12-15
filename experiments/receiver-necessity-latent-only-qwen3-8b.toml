@@ -1,0 +1,40 @@
+# After each sender, retain only that role's latent rows.
+name = "receiver-necessity-latent-only-qwen3-8b"
+arms = [
+    "true_private",
+    "constrained_deranged_private",
+    "intact_no_private",
+    "zero",
+    "direct_text_reference",
+]
+seeds = [42, 43, 44]
+donor_policy = "cyclic"
+intervention_seed = 42
+
+[backbone]
+model = "Qwen/Qwen3-8B"
+revision = "b968826d9c46dd6066d109eabc6255188de91218"
+family = "qwen3"
+dtype = "bfloat16"
+system_message = "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."
+parser_contract = "qwen-thinking"
+
+[task]
+name = "receiver_necessity"
+split = "calibration"
+
+[task.dataset]
+file = "../data/receiver-necessity-qwen3.jsonl"
+
+[geometry]
+batches = 25
+batch_size = 20
+latent_steps = 40
+interface = "latent_only"
+
+[decoding]
+max_new_tokens = 4096
+
+[decoding.sampling]
+temperature = 0.6
+top_p = 0.95

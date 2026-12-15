@@ -1,0 +1,76 @@
+# Run in extensions/c2c-prose, not the registry environment.
+name = "c2c-receiver-necessity-prose"
+arms = [
+    "true_private",
+    "constrained_deranged_private",
+    "intact_no_private",
+    "zero",
+    "direct_text_reference",
+]
+seeds = [42, 43, 44]
+donor_policy = "metadata"
+system_message = "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."
+parser_contract = "qwen-thinking"
+
+[task]
+name = "receiver_necessity"
+split = "calibration"
+
+[task.dataset]
+file = "../../data/receiver-necessity-prose-qwen3.jsonl"
+
+[geometry]
+batches = 25
+batch_size = 20
+
+[receiver]
+model = "Qwen/Qwen3-8B"
+revision = "b968826d9c46dd6066d109eabc6255188de91218"
+dtype = "bfloat16"
+
+[sender]
+model = "Qwen/Qwen2.5-7B-Instruct"
+revision = "a09a35458c702b33eeacc393d103063234e8bc28"
+dtype = "bfloat16"
+
+[c2c]
+directory = "C2C"
+repo = "https://github.com/thu-nics/C2C"
+revision = "113c3a9b2538cbf096a0477e1ec99ae2a2e0d12a"
+
+[fuser]
+directory = "C2C_Fuser"
+repo = "https://huggingface.co/nics-efc/C2C_Fuser"
+revision = "909c76d71cfb946171aa2ab7912dd07c0ba2e995"
+projectors = "qwen3_8b+qwen2.5_7b_Fuser"
+
+[decoding]
+max_new_tokens = 4096
+
+[decoding.sampling]
+temperature = 0.6
+top_p = 0.95
+per_instance = true
+
+[arm_order]
+42 = [
+    "true_private",
+    "constrained_deranged_private",
+    "intact_no_private",
+    "zero",
+    "direct_text_reference",
+]
+43 = [
+    "intact_no_private",
+    "direct_text_reference",
+    "true_private",
+    "constrained_deranged_private",
+    "zero",
+]
+44 = [
+    "direct_text_reference",
+    "zero",
+    "constrained_deranged_private",
+    "true_private",
+    "intact_no_private",
+]

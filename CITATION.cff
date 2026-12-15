@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: kv-relay-audit-paper
+type: software
+license: Apache-2.0
+authors:
+  - family-names: Cheng
+    given-names: Jiaming
+    email: jiaming@jiamingcheng.me
+preferred-citation:
+  type: conference-paper
+  title: "When Does Latent Communication Pay? A Causal Audit of Relayed KV Caches in Multi-Agent LLMs"
+  authors:
+    - family-names: Cheng
+      given-names: Jiaming
+      email: jiaming@jiamingcheng.me
+    - family-names: Das
+      given-names: Subhransu
+      email: das.411@osu.edu
+    - family-names: Ramnath
+      given-names: Rajiv
+      email: ramnath.6@osu.edu
+  year: 2027
+  conference:
+    name: "AAAI Conference on Artificial Intelligence (AAAI-27)"
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"

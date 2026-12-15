@@ -1,0 +1,26 @@
+kv-relay-audit
+Copyright 2026 Jiaming Cheng
+
+This product includes software derived from LatentMAS
+(https://github.com/Gen-Verse/LatentMAS, commit 9a9e4d33), licensed under
+the Apache License, Version 2.0. The derived files are
+src/kv_relay_audit/backbone/loading.py, src/kv_relay_audit/backbone/decoding.py,
+src/kv_relay_audit/relay/generation.py,
+src/kv_relay_audit/relay/latentmas.py,
+src/kv_relay_audit/tasks/latentmas_prompts.py,
+src/kv_relay_audit/tasks/readers.py, src/kv_relay_audit/tasks/medqa.py,
+src/kv_relay_audit/tasks/answers.py
+and tests/oracles/paper_run_hlfr_prompts.py;
+each one's header names the LatentMAS file it derives from and states the
+changes.
+
+This product includes software derived from C2C
+(https://github.com/thu-nics/C2C, commit 113c3a9b), licensed under the Apache
+License, Version 2.0. The derived file is
+extensions/c2c/src/kv_relay_audit_c2c/decoding.py; its header names the C2C
+file it derives from and states the changes.
+
+The datasets data/receiver-necessity-qwen3.jsonl,
+data/receiver-necessity-mistral-nemo.jsonl, data/receiver-necessity-phi4.jsonl
+and data/receiver-necessity-prose-qwen3.jsonl are licensed under the Creative
+Commons Attribution 4.0 International License; see DATA-LICENSE.

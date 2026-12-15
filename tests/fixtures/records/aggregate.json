@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "ledger-aggregate",
+  "name": "example",
+  "ledger_format": "c2c-registry",
+  "sources": [
+    "example.json"
+  ],
+  "runs": [
+    {
+      "seed": 43,
+      "arm": "zero",
+      "examples": 2,
+      "correct": 1,
+      "parse_passed": 1,
+      "cap_hits": 0,
+      "donor_label_matches": null,
+      "batch_examples": [
+        2
+      ],
+      "batch_correct": [
+        1
+      ],
+      "batch_parsed_correct": [
+        1
+      ],
+      "batch_parse_failures": [
+        1
+      ],
+      "batch_cap_hits": [
+        0
+      ]
+    },
+    {
+      "seed": 43,
+      "arm": "true_private",
+      "examples": 2,
+      "correct": 1,
+      "parse_passed": 1,
+      "cap_hits": 0,
+      "donor_label_matches": null,
+      "batch_examples": [
+        2
+      ],
+      "batch_correct": [
+        1
+      ],
+      "batch_parsed_correct": [
+        1
+      ],
+      "batch_parse_failures": [
+        1
+      ],
+      "batch_cap_hits": [
+        0
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "seed": 43,
+      "treatment": "zero",
+      "control": "true_private",
+      "both_correct": 1,
+      "treatment_only": 0,
+      "control_only": 0,
+      "neither_correct": 1
+    }
+  ]
+}

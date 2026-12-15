@@ -1,0 +1,56 @@
+{
+ "schema_version": 1,
+ "kind": "ledger-aggregate",
+ "name": "receiver-necessity-llama32-3b",
+ "ledger_format": "latent-ledger-registry",
+ "sources": [
+  "llama32-3b-primary-direct_text_reference.jsonl"
+ ],
+ "runs": [
+  {
+   "seed": 42,
+   "arm": "direct_text_reference",
+   "examples": 100,
+   "correct": 0,
+   "parse_passed": 0,
+   "cap_hits": 100,
+   "donor_label_matches": 0,
+   "batch_examples": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "batch_correct": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "batch_parsed_correct": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "batch_parse_failures": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "batch_cap_hits": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ]
+  }
+ ],
+ "pairs": []
+}

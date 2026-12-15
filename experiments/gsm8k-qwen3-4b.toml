@@ -1,0 +1,42 @@
+name = "gsm8k-qwen3-4b"
+arms = [
+    "true",
+    "deranged",
+    "zero",
+    "random",
+    "no_relay",
+]
+seeds = [42, 43, 44, 45, 46]
+donor_policy = "cyclic"
+intervention_seed = 42
+
+[backbone]
+model = "Qwen/Qwen3-4B"
+revision = "1cfa9a7208912126459214e8b04321603b3df60c"
+family = "qwen3"
+dtype = "bfloat16"
+system_message = "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."
+parser_contract = "qwen-thinking"
+
+[task]
+name = "gsm8k"
+split = "train"
+max_samples = 500
+
+[task.dataset]
+repo = "openai/gsm8k"
+config = "main"
+revision = "740312add88f781978c0658806c59bc2815b9866"
+
+[geometry]
+batches = 25
+batch_size = 20
+latent_steps = 40
+interface = "full_cache"
+
+[decoding]
+max_new_tokens = 4096
+
+[decoding.sampling]
+temperature = 0.6
+top_p = 0.95

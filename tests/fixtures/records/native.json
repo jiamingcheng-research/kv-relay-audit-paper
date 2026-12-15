@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "identity": {
+    "benchmark": "receiver_necessity",
+    "method": "latent_mas",
+    "model": "tiny/model",
+    "split": "calibration",
+    "seed": 42,
+    "config": {
+      "cell": {
+        "name": "receiver-necessity-qwen3-8b",
+        "task": {
+          "name": "receiver_necessity",
+          "split": "calibration",
+          "dataset": {
+            "file": "tiny/examples.jsonl"
+          },
+          "max_samples": null
+        },
+        "geometry": {
+          "batches": 25,
+          "batch_size": 20,
+          "latent_steps": 3,
+          "interface": "full_cache"
+        },
+        "arms": [
+          "true_private",
+          "constrained_deranged_private",
+          "intact_no_private",
+          "zero",
+          "direct_text_reference"
+        ],
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "donor_policy": "cyclic",
+        "backbone": {
+          "model": "tiny/model",
+          "revision": "main",
+          "dtype": "bfloat16",
+          "family": "qwen3",
+          "system_message": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.",
+          "parser_contract": "qwen-thinking",
+          "chat_template_kwargs": {},
+          "tokenizer_kwargs": {}
+        },
+        "decoding": {
+          "max_new_tokens": 5,
+          "sampling": null
+        },
+        "intervention_seed": 42
+      },
+      "arm": "true_private",
+      "runtime": {
+        "python": "3.10.16",
+        "torch": "2.9.0",
+        "cuda_runtime": null,
+        "transformers": "4.57.6",
+        "device": "cpu",
+        "gpu_driver": null
+      }
+    },
+    "example_id": "receiver-necessity-00-00"
+  },
+  "visible": {
+    "generated_tokens_per_role": {
+      "planner": 0,
+      "critic": 0,
+      "refiner": 0,
+      "judger": 5
+    },
+    "text_bytes_relayed": 0
+  },
+  "hidden": {
+    "relay_events": [
+      {
+        "producer_role": "planner",
+        "total_rows": 628,
+        "prompt_rows": 625,
+        "latent_rows": 3,
+        "kv_bytes_total": 80384,
+        "prompt_kv_bytes": 80000,
+        "latent_kv_bytes": 384,
+        "num_layers": 2,
+        "num_kv_heads": 2,
+        "head_dim": 8,
+        "dtype": "bfloat16",
+        "bytes_per_element": 2,
+        "padded_rows_added": 628,
+        "cache_rows_after": 628
+      },
+      {
+        "producer_role": "critic",
+        "total_rows": 485,
+        "prompt_rows": 482,
+        "latent_rows": 3,
+        "kv_bytes_total": 62080,
+        "prompt_kv_bytes": 61696,
+        "latent_kv_bytes": 384,
+        "num_layers": 2,
+        "num_kv_heads": 2,
+        "head_dim": 8,
+        "dtype": "bfloat16",
+        "bytes_per_element": 2,
+        "padded_rows_added": 485,
+        "cache_rows_after": 1113
+      },
+      {
+        "producer_role": "refiner",
+        "total_rows": 390,
+        "prompt_rows": 387,
+        "latent_rows": 3,
+        "kv_bytes_total": 49920,
+        "prompt_kv_bytes": 49536,
+        "latent_kv_bytes": 384,
+        "num_layers": 2,
+        "num_kv_heads": 2,
+        "head_dim": 8,
+        "dtype": "bfloat16",
+        "bytes_per_element": 2,
+        "padded_rows_added": 390,
+        "cache_rows_after": 1503
+      }
+    ],
+    "kv_bytes_total": 192384,
+    "prompt_kv_bytes": 191232,
+    "latent_kv_bytes": 1152,
+    "latent_vector_bytes": 0
+  },
+  "timing": {
+    "ttft_per_role_sec": {
+      "judger": 0.1
+    },
+    "e2e_sec": 0.2
+  },
+  "outcome": {
+    "prediction": null,
+    "correct": false,
+    "raw_prediction": "�o��\u0007",
+    "generated_token_ids": [
+      139,
+      78,
+      231,
+      176,
+      195
+    ]
+  },
+  "batch": {
+    "size": 20,
+    "wall_sec": 1.0
+  },
+  "receiver": {
+    "arm": "true_private",
+    "cache_source": "true_private",
+    "relay_has_true_private": true,
+    "parse_passed": false,
+    "parse_reason": "generation_cap_hit",
+    "generation_cap_hit": true,
+    "judger_generated_tokens": 5,
+    "example_id": "receiver-necessity-00-00",
+    "example_metadata": {
+      "batch_offset": 0,
+      "donor_batch_offset": 1,
+      "donor_example_id": "receiver-necessity-00-01",
+      "base_index": 37,
+      "batch_index": 0,
+      "donor_label": "C",
+      "entities": [
+        "epezfgy",
+        "uqnrrls",
+        "nninmfw",
+        "mhsphjs"
+      ],
+      "entity_token_length": 4,
+      "options": {
+        "A": "nninmfw",
+        "B": "uqnrrls",
+        "C": "mhsphjs",
+        "D": "epezfgy"
+      },
+      "target_entity": "epezfgy",
+      "target_label": "D",
+      "target_registry_slot": 0,
+      "target_value": "zgnfjve",
+      "template_audit": {
+        "entity_occurrences_equal": true,
+        "entity_token_positions_equal": true,
+        "full_no_private_tokens": 180,
+        "full_true_tokens": 180,
+        "mask_equal": true,
+        "passed": true,
+        "positions_equal": true,
+        "registry_no_private_tokens": 55,
+        "registry_true_tokens": 55,
+        "separators_equal": true,
+        "special_tokens_equal": true,
+        "token_count_equal": true
+      }
+    },
+    "cache_intervention_event": {
+      "schema_version": "cache-plan-event-v1",
+      "batch_index": 0,
+      "example_id": "receiver-necessity-00-00",
+      "steps": [
+        {
+          "origins": [
+            "generated",
+            "prompt"
+          ],
+          "rows": [
+            [
+              0,
+              1503
+            ]
+          ],
+          "transform": "true",
+          "rule": "aligned relayed cache unchanged",
+          "source_row_index": 0,
+          "source_example_id": "receiver-necessity-00-00"
+        }
+      ],
+      "pre_kv_shapes": [
+        {
+          "key": [
+            2,
+            1503,
+            8
+          ],
+          "value": [
+            2,
+            1503,
+            8
+          ]
+        },
+        {
+          "key": [
+            2,
+            1503,
+            8
+          ],
+          "value": [
+            2,
+            1503,
+            8
+          ]
+        }
+      ],
+      "post_kv_shapes": [
+        {
+          "key": [
+            2,
+            1503,
+            8
+          ],
+          "value": [
+            2,
+            1503,
+            8
+          ]
+        },
+        {
+          "key": [
+            2,
+            1503,
+            8
+          ],
+          "value": [
+            2,
+            1503,
+            8
+          ]
+        }
+      ],
+      "pre_mask_shape": [
+        1503
+      ],
+      "post_mask_shape": [
+        1503
+      ],
+      "pre_next_position_id": 1503,
+      "position_source_row_index": 0,
+      "source_pre_next_position_id": 1503,
+      "post_next_position_id": 1503,
+      "post_kv_nonzero_count": 96169
+    },
+    "task_telemetry": {
+      "receiver_dataset_schema": "receiver-necessity-v2",
+      "judger_has_visible_true_registry": false,
+      "planner_prompt_has_true_registry": true,
+      "planner_prompt_has_no_private_registry": false,
+      "judger_prompt_has_true_registry": false,
+      "judger_prompt_has_no_private_registry": false
+    }
+  }
+}

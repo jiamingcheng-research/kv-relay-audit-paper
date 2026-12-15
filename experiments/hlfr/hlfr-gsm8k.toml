@@ -1,0 +1,41 @@
+name = "hlfr-gsm8k"
+batch_size = 5
+seed = 42
+
+[editor]
+model = "Qwen/Qwen3-8B"
+revision = "b968826d9c46dd6066d109eabc6255188de91218"
+family = "qwen3"
+dtype = "bfloat16"
+system_message = "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."
+parser_contract = "qwen-thinking"
+chat_template_kwargs = { enable_thinking = false }
+
+[critic]
+model = "Qwen/Qwen3-4B"
+revision = "1cfa9a7208912126459214e8b04321603b3df60c"
+family = "qwen3"
+dtype = "bfloat16"
+system_message = "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."
+parser_contract = "qwen-thinking"
+chat_template_kwargs = { enable_thinking = false }
+
+[task]
+name = "gsm8k"
+split = "train"
+first = 1000
+examples = 100
+
+[task.dataset]
+repo = "openai/gsm8k"
+config = "main"
+revision = "740312add88f781978c0658806c59bc2815b9866"
+
+[slots]
+count = 16
+alternatives = 8
+
+[decoding]
+draft_max_new_tokens = 736
+critic_max_new_tokens = 256
+editor_max_new_tokens = 736

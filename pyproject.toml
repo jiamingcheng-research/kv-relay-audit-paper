@@ -1,0 +1,55 @@
+[project]
+name = "kv-relay-audit"
+version = "0.1.0"
+description = "Causal audit of relayed KV caches in multi-agent LLMs"
+readme = "README.md"
+authors = [{ name = "Jiaming Cheng", email = "jiaming@jiamingcheng.me" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    # The bootstrap and resampling streams are the ones the paper drew under NumPy 2.2.
+    "numpy>=2.2,<2.3",
+    "pydantic>=2.13,<3",
+    "scipy==1.15.3",
+    "tomli>=2.2",
+]
+
+[project.optional-dependencies]
+run = [
+    "datasets==5.0.0",
+    "torch==2.9.0",
+    # The cache seam relies on the DynamicCache layer API of the 4.57 line.
+    "transformers==4.57.6",
+]
+figures = ["matplotlib>=3.10,<3.11"]
+
+[project.scripts]
+kv-relay-audit = "kv_relay_audit.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+    "ruff>=0.17",
+    "tomli-w>=1.2",
+    "ty>=0.0.98",
+    "kv-relay-audit[run,figures]",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest]
+strict = true
+testpaths = ["tests"]
+
+[tool.ty.src]
+# Each extension is its own uv project, type-checked in its own environment.
+exclude = ["extensions"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]

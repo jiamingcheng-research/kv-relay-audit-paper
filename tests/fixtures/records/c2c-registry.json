@@ -1,0 +1,201 @@
+{
+  "kind": "c2c-registry-batch",
+  "schema_version": 1,
+  "identity": {
+    "receiver_seed": 43,
+    "test_data_accessed": false,
+    "config": {
+      "cell": {
+        "name": "c2c-receiver-necessity",
+        "task": {
+          "name": "receiver_necessity",
+          "split": "calibration",
+          "dataset": {
+            "file": "../../data/receiver-necessity-v2/examples.jsonl"
+          },
+          "max_samples": null
+        },
+        "geometry": {
+          "batches": 25,
+          "batch_size": 20
+        },
+        "arms": [
+          "true_private",
+          "constrained_deranged_private",
+          "intact_no_private",
+          "zero",
+          "direct_text_reference"
+        ],
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "donor_policy": "metadata",
+        "parser_contract": "qwen-thinking",
+        "decoding": {
+          "max_new_tokens": 4096,
+          "sampling": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "per_instance": true
+          }
+        },
+        "receiver": {
+          "model": "Qwen/Qwen3-8B",
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "dtype": "bfloat16"
+        },
+        "sender": {
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+          "dtype": "bfloat16"
+        },
+        "system_message": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.",
+        "c2c": {
+          "directory": "C2C",
+          "repo": "https://github.com/thu-nics/C2C",
+          "revision": "113c3a9b2538cbf096a0477e1ec99ae2a2e0d12a"
+        },
+        "fuser": {
+          "directory": "C2C_Fuser",
+          "repo": "https://huggingface.co/nics-efc/C2C_Fuser",
+          "revision": "909c76d71cfb946171aa2ab7912dd07c0ba2e995",
+          "projectors": "qwen3_8b+qwen2.5_7b_Fuser"
+        },
+        "arm_order": {
+          "42": [
+            "true_private",
+            "constrained_deranged_private",
+            "intact_no_private",
+            "zero",
+            "direct_text_reference"
+          ],
+          "43": [
+            "intact_no_private",
+            "direct_text_reference",
+            "true_private",
+            "constrained_deranged_private",
+            "zero"
+          ],
+          "44": [
+            "direct_text_reference",
+            "zero",
+            "constrained_deranged_private",
+            "true_private",
+            "intact_no_private"
+          ]
+        }
+      },
+      "runtime": {
+        "python": "3.10.12",
+        "torch": "2.9.0",
+        "cuda_runtime": null,
+        "transformers": "4.52.4",
+        "device": "cpu",
+        "gpu_driver": null
+      }
+    }
+  },
+  "batch_index": 3,
+  "arms": [
+    {
+      "arm": "zero",
+      "examples": [
+        {
+          "example_id": "receiver-necessity-03-00",
+          "batch_index": 3,
+          "gold": "A",
+          "output_text": "FINAL: A",
+          "generated_token_ids": [
+            1,
+            2
+          ],
+          "ended_with_eos": true,
+          "cap_hit": false,
+          "parsed_label": "A",
+          "parse_passed": true,
+          "parse_reason": null,
+          "correct": true,
+          "sampling_seed": 7,
+          "donor_example_id": null,
+          "sender_tokens": null,
+          "receiver_carrier_tokens": 11,
+          "terminal_tokens": 5,
+          "fused_prefix_length": 0
+        },
+        {
+          "example_id": "receiver-necessity-03-01",
+          "batch_index": 3,
+          "gold": "A",
+          "output_text": "",
+          "generated_token_ids": [
+            1,
+            2
+          ],
+          "ended_with_eos": true,
+          "cap_hit": false,
+          "parsed_label": null,
+          "parse_passed": false,
+          "parse_reason": "missing_final_field",
+          "correct": false,
+          "sampling_seed": 7,
+          "donor_example_id": null,
+          "sender_tokens": null,
+          "receiver_carrier_tokens": 11,
+          "terminal_tokens": 5,
+          "fused_prefix_length": 0
+        }
+      ]
+    },
+    {
+      "arm": "true_private",
+      "examples": [
+        {
+          "example_id": "receiver-necessity-03-00",
+          "batch_index": 3,
+          "gold": "A",
+          "output_text": "FINAL: A",
+          "generated_token_ids": [
+            1,
+            2
+          ],
+          "ended_with_eos": true,
+          "cap_hit": false,
+          "parsed_label": "A",
+          "parse_passed": true,
+          "parse_reason": null,
+          "correct": true,
+          "sampling_seed": 7,
+          "donor_example_id": null,
+          "sender_tokens": null,
+          "receiver_carrier_tokens": 11,
+          "terminal_tokens": 5,
+          "fused_prefix_length": 0
+        },
+        {
+          "example_id": "receiver-necessity-03-01",
+          "batch_index": 3,
+          "gold": "A",
+          "output_text": "",
+          "generated_token_ids": [
+            1,
+            2
+          ],
+          "ended_with_eos": true,
+          "cap_hit": false,
+          "parsed_label": null,
+          "parse_passed": false,
+          "parse_reason": "missing_final_field",
+          "correct": false,
+          "sampling_seed": 7,
+          "donor_example_id": null,
+          "sender_tokens": null,
+          "receiver_carrier_tokens": 11,
+          "terminal_tokens": 5,
+          "fused_prefix_length": 0
+        }
+      ]
+    }
+  ]
+}

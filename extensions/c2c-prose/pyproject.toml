@@ -1,0 +1,28 @@
+# The environment of the C2C prose experiment: the C2C extension on the core's own
+# transformers line, the one the prose experiment ran on. It holds no code of its own:
+# ruff, ty and pytest take ../c2c, the code it runs.
+[project]
+name = "kv-relay-audit-c2c-prose"
+version = "0.1.0"
+description = "The C2C extension on the transformers line of the C2C prose experiment"
+requires-python = ">=3.10,<3.11"
+dependencies = ["kv-relay-audit-c2c"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+    "tomli-w>=1.2",
+    "ruff>=0.17",
+    "ty>=0.0.98",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+kv-relay-audit = { path = "../..", editable = true }
+kv-relay-audit-c2c = { path = "../c2c", editable = true }
+
+[tool.pytest]
+strict = true
+testpaths = ["../c2c/tests"]
